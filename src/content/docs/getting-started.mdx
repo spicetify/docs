@@ -202,9 +202,21 @@ When setting config values, use the full absolute path (e.g., `/home/username/..
 </details>
 
 <details>
+<summary>Spotify from RPM Fusion</summary>
+
+Grant write permissions to Spotify's directories:
+
+```bash
+sudo chmod a+wr /usr/share/spotify-client
+sudo chmod a+wr /usr/share/spotify-client/Apps -R 
+```
+
+</details>
+
+<details>
 <summary>Spotify from APT</summary>
 
-Grant write permissions to Spotify's directory:
+Grant write permissions to Spotify's directories:
 
 ```bash
 sudo chmod a+wr /usr/share/spotify
