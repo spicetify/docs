@@ -390,14 +390,14 @@ spicetify restore backup apply
 If no Spicetify upgrade is available yet, the team is likely still working on compatibility with the new Spotify version.
 
 ### Note for RPM Fusion users
-If you have done a Spotify client update by using DNF to update the stub package for the lpf-build app which would then build the Spotify RPM and then update it, the changes you made with chmod may get reset, in this case, run
+If you have done a Spotify client update by using DNF to update the stub package for the lpf spotify-client app which would then build the Spotify RPM and then update it, the changes you made with chmod may get reset, in this case, run
 
 ```bash
 sudo chmod a+wr /usr/share/spotify-client
 sudo chmod a+wr -R /usr/share/spotify-client/Apps
 ```
 
-again to reapply the required perms for Spicetify modifications. 
+again to reapply the required permissions for Spicetify modifications. 
 
 --- 
 
