@@ -181,7 +181,7 @@ Grant write permissions to Spotify's directory:
 
 ```bash
 sudo chmod a+wr /opt/spotify
-sudo chmod a+wr /opt/spotify/Apps -R
+sudo chmod -R a+wr /opt/spotify/Apps 
 ```
 
 </details>
@@ -202,13 +202,25 @@ When setting config values, use the full absolute path (e.g., `/home/username/..
 </details>
 
 <details>
+<summary>Spotify from RPM Fusion</summary>
+
+Grant write permissions to Spotify's directories:
+
+```bash
+sudo chmod a+wr /usr/share/spotify-client
+sudo chmod a+wr -R /usr/share/spotify-client/Apps
+```
+
+</details>
+
+<details>
 <summary>Spotify from APT</summary>
 
-Grant write permissions to Spotify's directory:
+Grant write permissions to Spotify's directories:
 
 ```bash
 sudo chmod a+wr /usr/share/spotify
-sudo chmod a+wr /usr/share/spotify/Apps -R
+sudo chmod a+wr -R /usr/share/spotify/Apps
 ```
 
 </details>
@@ -236,7 +248,7 @@ Snap apps cannot be modified. You'll need to switch to the apt version:
 
    ```bash
    sudo chmod a+wr /usr/share/spotify
-   sudo chmod a+wr /usr/share/spotify/Apps -R
+   sudo chmod a+wr -R /usr/share/spotify/Apps
    ```
 
 </details>
@@ -377,7 +389,17 @@ spicetify restore backup apply
 
 If no Spicetify upgrade is available yet, the team is likely still working on compatibility with the new Spotify version.
 
----
+### Note for RPM Fusion users
+If you have done a Spotify client update by using DNF to update the stub package for the lpf spotify-client app which would then build the Spotify RPM and then update it, the changes you made with chmod may get reset, in this case, run
+
+```bash
+sudo chmod a+wr /usr/share/spotify-client
+sudo chmod a+wr -R /usr/share/spotify-client/Apps
+```
+
+again to reapply the required permissions for Spicetify modifications. 
+
+--- 
 
 ## Legacy Versions
 
